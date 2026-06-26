@@ -1,0 +1,6 @@
+# IR-Sim — Python Dependencies
+# Install: pip install -r requirements.txt
+# Zero non-standard dependencies for core functionality!
+# Uses only Python standard library: re, datetime, collections, json, os, glob, sys
+
+pytest>=7.0.0   # Test runner only

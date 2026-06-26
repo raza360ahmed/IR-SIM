@@ -1,0 +1,591 @@
+{
+    "meta": {
+        "scan_time": "2026-06-25 22:25:33",
+        "log_files_analyzed": 3,
+        "total_entries": 60,
+        "log_files": [
+            "logs/samples/apache_access.log",
+            "logs/samples/auth.log",
+            "logs/samples/firewall.log"
+        ]
+    },
+    "executive_summary": {
+        "overall_severity": "CRITICAL",
+        "total_alerts": 9,
+        "severity_breakdown": {
+            "CRITICAL": 3,
+            "HIGH": 6
+        },
+        "attacker_count": 3,
+        "malicious_ips": [
+            "185.220.101.45",
+            "203.0.113.99",
+            "10.0.0.55"
+        ],
+        "attack_phases": [
+            "Initial Access",
+            "Reconnaissance",
+            "Discovery",
+            "Privilege Escalation",
+            "Collection"
+        ],
+        "critical_alerts": 3,
+        "immediate_actions": [
+            "Block attacking IPs at firewall and enable SSH key-only auth",
+            "URGENT: Rotate all credentials \u2014 sensitive files may have been accessed",
+            "Audit database for unauthorized queries or data exfiltration",
+            "CRITICAL: Conduct full forensic investigation \u2014 possible system compromise"
+        ],
+        "incident_confirmed": true
+    },
+    "alerts": [
+        {
+            "alert_type": "SQL Injection Attempt",
+            "severity": "CRITICAL",
+            "source_ip": "185.220.101.45",
+            "description": "3 SQLi attempt(s) detected. 3 returned HTTP 200 (possible success!)",
+            "evidence": [
+                "185.220.101.45 - - [15/Jun/2024:09:00:03 +0500] \"GET /login.php?id=1+UNION+SELECT+NULL-- HTTP/1.1\" 200 5678 \"-\" \"sqlmap/1.7\"",
+                "185.220.101.45 - - [15/Jun/2024:09:00:04 +0500] \"GET /login.php?id=1'+AND+SLEEP(5)-- HTTP/1.1\" 200 5678 \"-\" \"sqlmap/1.7\"",
+                "185.220.101.45 - - [15/Jun/2024:09:00:05 +0500] \"GET /products.php?cat=1'+OR+1=1-- HTTP/1.1\" 200 8901 \"-\" \"sqlmap/1.7\""
+            ],
+            "first_seen": "2024-06-15 09:00:03",
+            "last_seen": "2024-06-15 09:00:05",
+            "event_count": 3,
+            "recommendation": "1. URGENT: Check if any 200-response SQLi payloads extracted data. 2. Review database logs for unexpected queries. 3. Patch vulnerable parameters with parameterized queries. 4. Deploy WAF with SQLi ruleset. 5. Run DAST scan on the application."
+        },
+        {
+            "alert_type": "Sensitive File Exposed",
+            "severity": "CRITICAL",
+            "source_ip": "10.0.0.55",
+            "description": "4 sensitive file(s) successfully accessed (HTTP 200): ['/.git/config', '/.env', '/backup.sql']",
+            "evidence": [
+                "10.0.0.55 - - [15/Jun/2024:08:15:02 +0500] \"GET /.git/config HTTP/1.1\" 200 89 \"-\" \"Nikto/2.1.6\"",
+                "10.0.0.55 - - [15/Jun/2024:08:15:02 +0500] \"GET /.env HTTP/1.1\" 200 156 \"-\" \"Nikto/2.1.6\"",
+                "10.0.0.55 - - [15/Jun/2024:08:15:03 +0500] \"GET /backup.sql HTTP/1.1\" 200 45678 \"-\" \"Nikto/2.1.6\"",
+                "10.0.0.55 - - [15/Jun/2024:08:15:05 +0500] \"GET /phpinfo.php HTTP/1.1\" 200 32456 \"-\" \"Nikto/2.1.6\""
+            ],
+            "first_seen": "2024-06-15 08:15:02",
+            "last_seen": "2024-06-15 08:15:05",
+            "event_count": 4,
+            "recommendation": "IMMEDIATE ACTION REQUIRED: 1. Take affected files offline NOW. 2. Rotate any credentials/keys that may have been exposed. 3. Check .git history for committed secrets. 4. Add deny rules in .htaccess or Nginx for these paths. 5. Run 'git secret' scan on repository."
+        },
+        {
+            "alert_type": "Privilege Escalation",
+            "severity": "CRITICAL",
+            "source_ip": "",
+            "description": "4 privilege escalation indicator(s) detected",
+            "evidence": [
+                "Jun 15 08:35:01 webserver sshd[1235]: pam_unix(sshd:session): session opened for user deploy by (uid=0)",
+                "Jun 15 10:15:00 webserver sudo[1400]: deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash",
+                "Jun 15 10:15:01 webserver sudo[1401]: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost=  user=deploy",
+                "Jun 15 10:20:01 webserver sshd[1501]: pam_unix(sshd:session): session opened for user root by (uid=0)"
+            ],
+            "first_seen": "2024-06-15 08:35:01",
+            "last_seen": "2024-06-15 10:20:01",
+            "event_count": 4,
+            "recommendation": "CRITICAL: Possible system compromise. 1. Verify if root access was authorized. 2. Check /root/.bash_history for attacker commands. 3. Audit all files modified after first_seen timestamp. 4. Check for new cron jobs, users, SSH keys added. 5. Consider isolating the host for forensic investigation."
+        },
+        {
+            "alert_type": "SSH Brute Force",
+            "severity": "HIGH",
+            "source_ip": "185.220.101.45",
+            "description": "12 failed SSH login(s) targeting 2 username(s): admin, root",
+            "evidence": [
+                "Jun 15 08:30:00 webserver sshd[1234]: Failed password for root from 185.220.101.45 port 54321 ssh2",
+                "Jun 15 08:30:01 webserver sshd[1234]: Failed password for root from 185.220.101.45 port 54322 ssh2",
+                "Jun 15 08:30:02 webserver sshd[1234]: Failed password for root from 185.220.101.45 port 54323 ssh2",
+                "Jun 15 08:30:03 webserver sshd[1234]: Failed password for admin from 185.220.101.45 port 54324 ssh2",
+                "Jun 15 08:30:04 webserver sshd[1234]: Failed password for admin from 185.220.101.45 port 54325 ssh2"
+            ],
+            "first_seen": "2024-06-15 08:30:00",
+            "last_seen": "2024-06-15 08:30:11",
+            "event_count": 5,
+            "recommendation": "1. Block IP at firewall immediately. 2. Enable fail2ban or similar rate limiting. 3. Disable SSH password auth \u2014 use key-based auth only. 4. Move SSH to non-standard port. 5. Restrict SSH access by source IP."
+        },
+        {
+            "alert_type": "Port Scan",
+            "severity": "HIGH",
+            "source_ip": "185.220.101.45",
+            "description": "Port scan detected: 12 distinct port(s) probed \u2014 [22, 23, 25, 80, 443, 445, 1433, 3306, 3389, 5432]",
+            "evidence": [
+                "Jun 15 08:00:01 webserver kernel: [UFW BLOCK] IN=eth0 OUT= SRC=185.220.101.45 DST=10.0.0.10 PROTO=TCP SPT=12345 DPT=22",
+                "Jun 15 08:00:02 webserver kernel: [UFW BLOCK] IN=eth0 OUT= SRC=185.220.101.45 DST=10.0.0.10 PROTO=TCP SPT=12346 DPT=23",
+                "Jun 15 08:00:03 webserver kernel: [UFW BLOCK] IN=eth0 OUT= SRC=185.220.101.45 DST=10.0.0.10 PROTO=TCP SPT=12347 DPT=25",
+                "Jun 15 08:00:04 webserver kernel: [UFW BLOCK] IN=eth0 OUT= SRC=185.220.101.45 DST=10.0.0.10 PROTO=TCP SPT=12348 DPT=80",
+                "Jun 15 08:00:05 webserver kernel: [UFW BLOCK] IN=eth0 OUT= SRC=185.220.101.45 DST=10.0.0.10 PROTO=TCP SPT=12349 DPT=443"
+            ],
+            "first_seen": "2024-06-15 08:00:01",
+            "last_seen": "2024-06-15 08:00:12",
+            "event_count": 12,
+            "recommendation": "1. Block source IP at perimeter firewall. 2. Enable IDS/IPS (Snort, Suricata) to auto-block scanners. 3. Review which ports are actually open and reduce attack surface. 4. Enable geo-blocking if traffic from this region is unexpected."
+        },
+        {
+            "alert_type": "Web Scanner Detected",
+            "severity": "HIGH",
+            "source_ip": "10.0.0.55",
+            "description": "Automated scanner 'nikto' detected: 8 request(s)",
+            "evidence": [
+                "10.0.0.55 - - [15/Jun/2024:08:15:00 +0500] \"GET /robots.txt HTTP/1.1\" 200 45 \"-\" \"Nikto/2.1.6\"",
+                "10.0.0.55 - - [15/Jun/2024:08:15:01 +0500] \"GET /admin/ HTTP/1.1\" 403 512 \"-\" \"Nikto/2.1.6\"",
+                "10.0.0.55 - - [15/Jun/2024:08:15:01 +0500] \"GET /phpmyadmin/ HTTP/1.1\" 404 256 \"-\" \"Nikto/2.1.6\"",
+                "10.0.0.55 - - [15/Jun/2024:08:15:02 +0500] \"GET /.git/config HTTP/1.1\" 200 89 \"-\" \"Nikto/2.1.6\"",
+                "10.0.0.55 - - [15/Jun/2024:08:15:02 +0500] \"GET /.env HTTP/1.1\" 200 156 \"-\" \"Nikto/2.1.6\""
+            ],
+            "first_seen": "2024-06-15 08:15:00",
+            "last_seen": "2024-06-15 08:15:05",
+            "event_count": 8,
+            "recommendation": "1. Block IP immediately \u2014 active reconnaissance underway. 2. Review what paths were accessed \u2014 check for sensitive file exposure. 3. Tool identified: nikto \u2014 check for tool-specific attack vectors. 4. Enable WAF (ModSecurity, AWS WAF) to block scanner signatures."
+        },
+        {
+            "alert_type": "Web Scanner Detected",
+            "severity": "HIGH",
+            "source_ip": "185.220.101.45",
+            "description": "Automated scanner 'sqlmap' detected: 5 request(s)",
+            "evidence": [
+                "185.220.101.45 - - [15/Jun/2024:09:00:01 +0500] \"GET /login.php?id=1' HTTP/1.1\" 500 234 \"-\" \"sqlmap/1.7\"",
+                "185.220.101.45 - - [15/Jun/2024:09:00:02 +0500] \"GET /login.php?id=1'+OR+'1'='1 HTTP/1.1\" 200 5678 \"-\" \"sqlmap/1.7\"",
+                "185.220.101.45 - - [15/Jun/2024:09:00:03 +0500] \"GET /login.php?id=1+UNION+SELECT+NULL-- HTTP/1.1\" 200 5678 \"-\" \"sqlmap/1.7\"",
+                "185.220.101.45 - - [15/Jun/2024:09:00:04 +0500] \"GET /login.php?id=1'+AND+SLEEP(5)-- HTTP/1.1\" 200 5678 \"-\" \"sqlmap/1.7\"",
+                "185.220.101.45 - - [15/Jun/2024:09:00:05 +0500] \"GET /products.php?cat=1'+OR+1=1-- HTTP/1.1\" 200 8901 \"-\" \"sqlmap/1.7\""
+            ],
+            "first_seen": "2024-06-15 09:00:01",
+            "last_seen": "2024-06-15 09:00:05",
+            "event_count": 5,
+            "recommendation": "1. Block IP immediately \u2014 active reconnaissance underway. 2. Review what paths were accessed \u2014 check for sensitive file exposure. 3. Tool identified: sqlmap \u2014 check for tool-specific attack vectors. 4. Enable WAF (ModSecurity, AWS WAF) to block scanner signatures."
+        },
+        {
+            "alert_type": "XSS Attempt",
+            "severity": "HIGH",
+            "source_ip": "203.0.113.99",
+            "description": "2 XSS attempt(s). 2 returned HTTP 200.",
+            "evidence": [
+                "203.0.113.99 - - [15/Jun/2024:09:30:00 +0500] \"GET /search.php?q=<script>alert(1)</script> HTTP/1.1\" 200 1234 \"-\" \"Mozilla/5.0\"",
+                "203.0.113.99 - - [15/Jun/2024:09:30:01 +0500] \"GET /search.php?q=<img+src=x+onerror=alert(1)> HTTP/1.1\" 200 1234 \"-\" \"Mozilla/5.0\""
+            ],
+            "first_seen": "2024-06-15 09:30:00",
+            "last_seen": "2024-06-15 09:30:01",
+            "event_count": 2,
+            "recommendation": "1. Check if XSS payload is reflected in responses (manual verification needed). 2. Implement HTML output encoding for all user input. 3. Add Content-Security-Policy header. 4. Review affected pages for stored XSS risk."
+        },
+        {
+            "alert_type": "Sensitive Path Probing",
+            "severity": "HIGH",
+            "source_ip": "10.0.0.55",
+            "description": "2 attempt(s) to access sensitive paths (non-200 response)",
+            "evidence": [
+                "10.0.0.55 - - [15/Jun/2024:08:15:01 +0500] \"GET /phpmyadmin/ HTTP/1.1\" 404 256 \"-\" \"Nikto/2.1.6\"",
+                "10.0.0.55 - - [15/Jun/2024:08:15:04 +0500] \"GET /wp-admin/ HTTP/1.1\" 404 256 \"-\" \"Nikto/2.1.6\""
+            ],
+            "first_seen": "2024-06-15 08:15:01",
+            "last_seen": "2024-06-15 08:15:04",
+            "event_count": 2,
+            "recommendation": "1. Confirm these paths don't exist or are properly denied. 2. Block the source IP \u2014 active enumeration underway. 3. Review web server configuration for other exposed paths."
+        }
+    ],
+    "iocs": {
+        "ip_addresses": [
+            {
+                "ip": "185.220.101.45",
+                "classification": "external",
+                "request_count": 29,
+                "log_sources": [
+                    "apache",
+                    "firewall",
+                    "ssh"
+                ],
+                "flagged_malicious": true,
+                "threat_level": "HIGH"
+            },
+            {
+                "ip": "203.0.113.99",
+                "classification": "external",
+                "request_count": 2,
+                "log_sources": [
+                    "apache"
+                ],
+                "flagged_malicious": true,
+                "threat_level": "HIGH"
+            },
+            {
+                "ip": "10.0.0.55",
+                "classification": "internal",
+                "request_count": 9,
+                "log_sources": [
+                    "apache",
+                    "firewall"
+                ],
+                "flagged_malicious": true,
+                "threat_level": "MEDIUM"
+            },
+            {
+                "ip": "91.108.4.1",
+                "classification": "external",
+                "request_count": 6,
+                "log_sources": [
+                    "firewall",
+                    "ssh"
+                ],
+                "flagged_malicious": false,
+                "threat_level": "LOW"
+            },
+            {
+                "ip": "192.168.1.100",
+                "classification": "internal",
+                "request_count": 6,
+                "log_sources": [
+                    "apache",
+                    "firewall"
+                ],
+                "flagged_malicious": false,
+                "threat_level": "LOW"
+            },
+            {
+                "ip": "192.168.1.50",
+                "classification": "internal",
+                "request_count": 1,
+                "log_sources": [
+                    "ssh"
+                ],
+                "flagged_malicious": false,
+                "threat_level": "LOW"
+            },
+            {
+                "ip": "10.0.0.1",
+                "classification": "internal",
+                "request_count": 1,
+                "log_sources": [
+                    "ssh"
+                ],
+                "flagged_malicious": false,
+                "threat_level": "LOW"
+            }
+        ],
+        "targeted_usernames": [
+            {
+                "username": "root",
+                "attempt_count": 9
+            },
+            {
+                "username": "admin",
+                "attempt_count": 2
+            },
+            {
+                "username": "deploy",
+                "attempt_count": 2
+            },
+            {
+                "username": "user",
+                "attempt_count": 1
+            },
+            {
+                "username": "ubuntu",
+                "attempt_count": 1
+            },
+            {
+                "username": "pi",
+                "attempt_count": 1
+            },
+            {
+                "username": "test",
+                "attempt_count": 1
+            },
+            {
+                "username": "oracle",
+                "attempt_count": 1
+            }
+        ],
+        "attacker_tools": [
+            {
+                "user_agent": "Nikto/2.1.6",
+                "request_count": 8
+            },
+            {
+                "user_agent": "Mozilla/5.0",
+                "request_count": 6
+            },
+            {
+                "user_agent": "sqlmap/1.7",
+                "request_count": 5
+            }
+        ],
+        "attacked_paths": [
+            {
+                "path": "/login.php",
+                "hit_count": 4
+            },
+            {
+                "path": "/search.php",
+                "hit_count": 2
+            },
+            {
+                "path": "/index.html",
+                "hit_count": 1
+            },
+            {
+                "path": "/about.html",
+                "hit_count": 1
+            },
+            {
+                "path": "/robots.txt",
+                "hit_count": 1
+            },
+            {
+                "path": "/admin/",
+                "hit_count": 1
+            },
+            {
+                "path": "/.git/config",
+                "hit_count": 1
+            },
+            {
+                "path": "/.env",
+                "hit_count": 1
+            },
+            {
+                "path": "/backup.sql",
+                "hit_count": 1
+            },
+            {
+                "path": "/phpinfo.php",
+                "hit_count": 1
+            },
+            {
+                "path": "/products.php",
+                "hit_count": 1
+            },
+            {
+                "path": "/dashboard.php",
+                "hit_count": 1
+            },
+            {
+                "path": "/profile.php",
+                "hit_count": 1
+            }
+        ],
+        "targeted_ports": [
+            {
+                "port": 22,
+                "hit_count": 4
+            },
+            {
+                "port": 80,
+                "hit_count": 3
+            },
+            {
+                "port": 443,
+                "hit_count": 2
+            },
+            {
+                "port": 23,
+                "hit_count": 1
+            },
+            {
+                "port": 25,
+                "hit_count": 1
+            },
+            {
+                "port": 3306,
+                "hit_count": 1
+            },
+            {
+                "port": 3389,
+                "hit_count": 1
+            },
+            {
+                "port": 445,
+                "hit_count": 1
+            },
+            {
+                "port": 8080,
+                "hit_count": 1
+            },
+            {
+                "port": 1433,
+                "hit_count": 1
+            },
+            {
+                "port": 5432,
+                "hit_count": 1
+            },
+            {
+                "port": 27017,
+                "hit_count": 1
+            }
+        ],
+        "total_unique_ips": 7,
+        "total_external_ips": 3,
+        "malicious_ips": [
+            "185.220.101.45",
+            "203.0.113.99",
+            "10.0.0.55"
+        ]
+    },
+    "timeline": [
+        {
+            "timestamp": "2024-06-15 08:00:01",
+            "phase": "Reconnaissance",
+            "mitre_id": "TA0043",
+            "event_type": "Port Scan",
+            "source_ip": "185.220.101.45",
+            "description": "Port scan detected: 12 distinct port(s) probed \u2014 [22, 23, 25, 80, 443, 445, 1433, 3306, 3389, 5432]",
+            "severity": "HIGH",
+            "evidence_count": 12,
+            "is_alert": true
+        },
+        {
+            "timestamp": "2024-06-15 08:15:00",
+            "phase": "Reconnaissance",
+            "mitre_id": "TA0043",
+            "event_type": "Web Scanner Detected",
+            "source_ip": "10.0.0.55",
+            "description": "Automated scanner 'nikto' detected: 8 request(s)",
+            "severity": "HIGH",
+            "evidence_count": 8,
+            "is_alert": true
+        },
+        {
+            "timestamp": "2024-06-15 08:15:01",
+            "phase": "Discovery",
+            "mitre_id": "TA0007",
+            "event_type": "Sensitive Path Probing",
+            "source_ip": "10.0.0.55",
+            "description": "2 attempt(s) to access sensitive paths (non-200 response)",
+            "severity": "HIGH",
+            "evidence_count": 2,
+            "is_alert": true
+        },
+        {
+            "timestamp": "2024-06-15 08:15:02",
+            "phase": "Collection",
+            "mitre_id": "TA0009",
+            "event_type": "Sensitive File Exposed",
+            "source_ip": "10.0.0.55",
+            "description": "4 sensitive file(s) successfully accessed (HTTP 200): ['/.git/config', '/.env', '/backup.sql']",
+            "severity": "CRITICAL",
+            "evidence_count": 4,
+            "is_alert": true
+        },
+        {
+            "timestamp": "2024-06-15 08:15:02",
+            "phase": "Collection",
+            "mitre_id": "TA0009",
+            "event_type": "Sensitive File Accessed",
+            "source_ip": "10.0.0.55",
+            "description": "HTTP 200 for sensitive path: /.git/config",
+            "severity": "CRITICAL",
+            "evidence_count": 1,
+            "is_alert": false
+        },
+        {
+            "timestamp": "2024-06-15 08:15:02",
+            "phase": "Collection",
+            "mitre_id": "TA0009",
+            "event_type": "Sensitive File Accessed",
+            "source_ip": "10.0.0.55",
+            "description": "HTTP 200 for sensitive path: /.env",
+            "severity": "CRITICAL",
+            "evidence_count": 1,
+            "is_alert": false
+        },
+        {
+            "timestamp": "2024-06-15 08:15:03",
+            "phase": "Collection",
+            "mitre_id": "TA0009",
+            "event_type": "Sensitive File Accessed",
+            "source_ip": "10.0.0.55",
+            "description": "HTTP 200 for sensitive path: /backup.sql",
+            "severity": "CRITICAL",
+            "evidence_count": 1,
+            "is_alert": false
+        },
+        {
+            "timestamp": "2024-06-15 08:15:05",
+            "phase": "Collection",
+            "mitre_id": "TA0009",
+            "event_type": "Sensitive File Accessed",
+            "source_ip": "10.0.0.55",
+            "description": "HTTP 200 for sensitive path: /phpinfo.php",
+            "severity": "CRITICAL",
+            "evidence_count": 1,
+            "is_alert": false
+        },
+        {
+            "timestamp": "2024-06-15 08:30:00",
+            "phase": "Initial Access",
+            "mitre_id": "TA0001",
+            "event_type": "SSH Brute Force",
+            "source_ip": "185.220.101.45",
+            "description": "12 failed SSH login(s) targeting 2 username(s): admin, root",
+            "severity": "HIGH",
+            "evidence_count": 5,
+            "is_alert": true
+        },
+        {
+            "timestamp": "2024-06-15 08:35:00",
+            "phase": "Initial Access",
+            "mitre_id": "TA0001",
+            "event_type": "Successful SSH Login",
+            "source_ip": "192.168.1.50",
+            "description": "SSH login accepted for user 'deploy' from 192.168.1.50",
+            "severity": "MEDIUM",
+            "evidence_count": 1,
+            "is_alert": false
+        },
+        {
+            "timestamp": "2024-06-15 08:35:01",
+            "phase": "Privilege Escalation",
+            "mitre_id": "TA0004",
+            "event_type": "Privilege Escalation",
+            "source_ip": "",
+            "description": "4 privilege escalation indicator(s) detected",
+            "severity": "CRITICAL",
+            "evidence_count": 4,
+            "is_alert": true
+        },
+        {
+            "timestamp": "2024-06-15 09:00:01",
+            "phase": "Reconnaissance",
+            "mitre_id": "TA0043",
+            "event_type": "Web Scanner Detected",
+            "source_ip": "185.220.101.45",
+            "description": "Automated scanner 'sqlmap' detected: 5 request(s)",
+            "severity": "HIGH",
+            "evidence_count": 5,
+            "is_alert": true
+        },
+        {
+            "timestamp": "2024-06-15 09:00:03",
+            "phase": "Initial Access",
+            "mitre_id": "TA0001",
+            "event_type": "SQL Injection Attempt",
+            "source_ip": "185.220.101.45",
+            "description": "3 SQLi attempt(s) detected. 3 returned HTTP 200 (possible success!)",
+            "severity": "CRITICAL",
+            "evidence_count": 3,
+            "is_alert": true
+        },
+        {
+            "timestamp": "2024-06-15 09:30:00",
+            "phase": "Initial Access",
+            "mitre_id": "TA0001",
+            "event_type": "XSS Attempt",
+            "source_ip": "203.0.113.99",
+            "description": "2 XSS attempt(s). 2 returned HTTP 200.",
+            "severity": "HIGH",
+            "evidence_count": 2,
+            "is_alert": true
+        },
+        {
+            "timestamp": "2024-06-15 10:20:00",
+            "phase": "Initial Access",
+            "mitre_id": "TA0001",
+            "event_type": "Successful SSH Login",
+            "source_ip": "10.0.0.1",
+            "description": "SSH login accepted for user 'root' from 10.0.0.1",
+            "severity": "MEDIUM",
+            "evidence_count": 1,
+            "is_alert": false
+        }
+    ]
+}

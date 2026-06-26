@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IR Report — 2026-06-25 22:25:33</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Segoe UI',Arial,sans-serif; background:#0d1117; color:#c9d1d9; line-height:1.6; }
+.container { max-width:1200px; margin:0 auto; padding:30px 20px; }
+
+/* Header */
+.rpt-header { background:linear-gradient(135deg,#161b22,#21262d); border:1px solid #30363d;
+  border-radius:12px; padding:40px; margin-bottom:24px; text-align:center; }
+.rpt-header h1 { font-size:2em; color:#58a6ff; margin-bottom:6px; }
+.rpt-header .sub { color:#8b949e; font-size:.95em; }
+.rpt-meta { display:flex; justify-content:center; gap:40px; margin-top:20px; flex-wrap:wrap; }
+.meta-item .val { font-size:1.1em; font-weight:bold; }
+.meta-item .key { font-size:.8em; color:#8b949e; }
+
+/* Incident banner */
+.incident-banner { padding:16px 24px; border-radius:8px; margin-bottom:24px;
+  font-size:1.2em; font-weight:bold; text-align:center;
+  background:#d32f2f22; border:2px solid #d32f2f; color:#d32f2f; }
+
+/* Severity cards */
+.sev-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px; }
+.sev-card { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:16px; text-align:center; }
+.sev-count { font-size:2.5em; font-weight:bold; }
+.sev-label { font-size:.8em; color:#8b949e; margin-top:4px; }
+
+/* Section */
+.section { background:#161b22; border:1px solid #30363d; border-radius:10px;
+  padding:24px; margin-bottom:24px; }
+.section h2 { color:#58a6ff; font-size:1.15em; margin-bottom:16px;
+  padding-bottom:8px; border-bottom:1px solid #30363d; }
+
+/* Tables */
+.data-table { width:100%; border-collapse:collapse; }
+.data-table th { text-align:left; padding:10px 12px; color:#8b949e; font-size:.85em;
+  border-bottom:1px solid #30363d; }
+.data-table td { padding:10px 12px; border-bottom:1px solid #21262d; vertical-align:top; }
+.data-table tr:last-child td { border-bottom:none; }
+
+/* Timeline */
+.timeline-event { background:#0d1117; border-radius:8px; padding:14px 16px; margin-bottom:12px; }
+.tl-header { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+.tl-time { font-family:monospace; font-size:.85em; color:#8b949e; }
+.tl-ip { font-size:.85em; color:#8b949e; }
+.tl-desc { color:#c9d1d9; font-size:.9em; }
+.mitre-id { font-size:.75em; color:#8b949e; font-family:monospace; }
+.alert-tag { background:#d32f2f33; color:#ef5350; font-size:.75em; padding:2px 8px;
+  border-radius:4px; border:1px solid #d32f2f44; }
+
+/* Alerts */
+.alert-card { background:#0d1117; border-radius:8px; padding:16px; margin-bottom:16px; }
+.alert-header { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.alert-title { flex:1; font-weight:600; }
+.alert-num { color:#8b949e; font-size:.85em; }
+.detail-table { width:100%; border-collapse:collapse; }
+.detail-table td { padding:8px 12px; border-bottom:1px solid #21262d; vertical-align:top; }
+.detail-table tr:last-child td { border-bottom:none; }
+.lbl { color:#8b949e; font-size:.85em; width:140px; white-space:nowrap; }
+.rec { color:#3fb950; }
+.evidence-box { background:#161b22; border-radius:6px; padding:8px; max-height:160px; overflow-y:auto; }
+.evidence-line { margin-bottom:4px; }
+
+/* Badges */
+.badge { padding:3px 10px; border-radius:4px; font-size:.75em; font-weight:bold;
+  color:white; display:inline-block; }
+.phase-badge { padding:3px 8px; border-radius:4px; font-size:.75em; font-weight:500;
+  color:white; display:inline-block; }
+
+/* Actions */
+.action-list { padding-left:0; list-style:none; }
+.action-item { padding:8px 12px; margin-bottom:6px; background:#21262d; border-radius:6px;
+  border-left:3px solid #f57c00; font-size:.9em; }
+
+code { background:#21262d; padding:2px 5px; border-radius:3px;
+  font-family:'Courier New',monospace; font-size:.82em; word-break:break-all; }
+
+.footer { text-align:center; color:#8b949e; font-size:.85em; margin-top:30px; padding:20px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="rpt-header">
+    <h1>🛡️ Incident Response Report</h1>
+    <div class="sub">Automated Log Analysis & Threat Detection</div>
+    <div class="rpt-meta">
+      <div class="meta-item"><div class="val">2026-06-25 22:25:33</div><div class="key">Analysis Date</div></div>
+      <div class="meta-item"><div class="val">60</div><div class="key">Log Entries Analyzed</div></div>
+      <div class="meta-item"><div class="val">9</div><div class="key">Alerts Generated</div></div>
+      <div class="meta-item"><div class="val">7</div><div class="key">Unique IPs</div></div>
+      <div class="meta-item"><div class="val">3</div><div class="key">Log Files</div></div>
+    </div>
+  </div>
+
+  <div class="incident-banner">
+    🚨 INCIDENT CONFIRMED —
+    Overall Severity: CRITICAL
+  </div>
+
+  <div class="sev-grid">
+        <div class="sev-card">
+          <div class="sev-count" style="color:#d32f2f">3</div>
+          <div class="sev-label">CRITICAL</div>
+        </div>
+        <div class="sev-card">
+          <div class="sev-count" style="color:#f57c00">6</div>
+          <div class="sev-label">HIGH</div>
+        </div>
+        <div class="sev-card">
+          <div class="sev-count" style="color:#fbc02d">0</div>
+          <div class="sev-label">MEDIUM</div>
+        </div>
+        <div class="sev-card">
+          <div class="sev-count" style="color:#388e3c">0</div>
+          <div class="sev-label">LOW</div>
+        </div></div>
+
+  <div class="section">
+    <h2>📋 Executive Summary</h2>
+    <p style="margin-bottom:16px">
+      Analysis of 60 log entries from 3
+      source(s) identified <strong>9 alert(s)</strong> involving
+      <strong>3 malicious IP(s)</strong>.
+      An active attack was detected.
+    </p>
+    <div style="margin-bottom:16px"><strong>Attack Chain:</strong><br><br><span class="phase-badge" style="background:#d32f2f">Initial Access</span> → <span class="phase-badge" style="background:#7b1fa2">Reconnaissance</span> → <span class="phase-badge" style="background:#f57c00">Discovery</span> → <span class="phase-badge" style="background:#880e4f">Privilege Escalation</span> → <span class="phase-badge" style="background:#c62828">Collection</span></div>
+    <strong>Immediate Actions Required:</strong>
+    <ul class="action-list" style="margin-top:10px"><li class="action-item">Block attacking IPs at firewall and enable SSH key-only auth</li><li class="action-item">URGENT: Rotate all credentials — sensitive files may have been accessed</li><li class="action-item">Audit database for unauthorized queries or data exfiltration</li><li class="action-item">CRITICAL: Conduct full forensic investigation — possible system compromise</li></ul>
+  </div>
+
+  <div class="section">
+    <h2>🌐 IP Indicators of Compromise</h2>
+    <table class="data-table">
+      <thead><tr>
+        <th>IP Address</th><th>Threat Level</th><th>Classification</th>
+        <th>Requests</th><th>Log Sources</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><code>185.220.101.45</code> 🚨</td>
+          <td><span class="badge" style="background:#f57c00">HIGH</span></td>
+          <td>external</td>
+          <td>29</td>
+          <td>apache, firewall, ssh</td>
+        </tr>
+        <tr>
+          <td><code>203.0.113.99</code> 🚨</td>
+          <td><span class="badge" style="background:#f57c00">HIGH</span></td>
+          <td>external</td>
+          <td>2</td>
+          <td>apache</td>
+        </tr>
+        <tr>
+          <td><code>10.0.0.55</code> 🚨</td>
+          <td><span class="badge" style="background:#fbc02d">MEDIUM</span></td>
+          <td>internal</td>
+          <td>9</td>
+          <td>apache, firewall</td>
+        </tr>
+        <tr>
+          <td><code>91.108.4.1</code> </td>
+          <td><span class="badge" style="background:#388e3c">LOW</span></td>
+          <td>external</td>
+          <td>6</td>
+          <td>firewall, ssh</td>
+        </tr>
+        <tr>
+          <td><code>192.168.1.100</code> </td>
+          <td><span class="badge" style="background:#388e3c">LOW</span></td>
+          <td>internal</td>
+          <td>6</td>
+          <td>apache, firewall</td>
+        </tr>
+        <tr>
+          <td><code>192.168.1.50</code> </td>
+          <td><span class="badge" style="background:#388e3c">LOW</span></td>
+          <td>internal</td>
+          <td>1</td>
+          <td>ssh</td>
+        </tr>
+        <tr>
+          <td><code>10.0.0.1</code> </td>
+          <td><span class="badge" style="background:#388e3c">LOW</span></td>
+          <td>internal</td>
+          <td>1</td>
+          <td>ssh</td>
+        </tr></tbody>
+    </table>
+  </div>
+
+  <div class="section" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+    <div>
+      <h2>👤 Targeted Usernames</h2>
+      <table class="data-table">
+        <thead><tr><th>Username</th><th>Attempts</th></tr></thead>
+        <tbody><tr><td><code>root</code></td><td>9</td></tr><tr><td><code>admin</code></td><td>2</td></tr><tr><td><code>deploy</code></td><td>2</td></tr><tr><td><code>user</code></td><td>1</td></tr><tr><td><code>ubuntu</code></td><td>1</td></tr><tr><td><code>pi</code></td><td>1</td></tr><tr><td><code>test</code></td><td>1</td></tr><tr><td><code>oracle</code></td><td>1</td></tr></tbody>
+      </table>
+    </div>
+    <div>
+      <h2>🔧 Attacker Tools</h2>
+      <table class="data-table">
+        <thead><tr><th>User-Agent</th><th>Requests</th></tr></thead>
+        <tbody><tr><td><code>Nikto/2.1.6</code></td><td>8</td></tr><tr><td><code>Mozilla/5.0</code></td><td>6</td></tr><tr><td><code>sqlmap/1.7</code></td><td>5</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+    <div>
+      <h2>📁 Attacked Paths</h2>
+      <table class="data-table">
+        <thead><tr><th>Path</th><th>Hits</th></tr></thead>
+        <tbody><tr><td><code>/login.php</code></td><td>4</td></tr><tr><td><code>/search.php</code></td><td>2</td></tr><tr><td><code>/index.html</code></td><td>1</td></tr><tr><td><code>/about.html</code></td><td>1</td></tr><tr><td><code>/robots.txt</code></td><td>1</td></tr><tr><td><code>/admin/</code></td><td>1</td></tr><tr><td><code>/.git/config</code></td><td>1</td></tr><tr><td><code>/.env</code></td><td>1</td></tr><tr><td><code>/backup.sql</code></td><td>1</td></tr><tr><td><code>/phpinfo.php</code></td><td>1</td></tr><tr><td><code>/products.php</code></td><td>1</td></tr><tr><td><code>/dashboard.php</code></td><td>1</td></tr><tr><td><code>/profile.php</code></td><td>1</td></tr></tbody>
+      </table>
+    </div>
+    <div>
+      <h2>🔌 Targeted Ports</h2>
+      <table class="data-table">
+        <thead><tr><th>Port</th><th>Block Count</th></tr></thead>
+        <tbody><tr><td>22</td><td>4</td></tr><tr><td>80</td><td>3</td></tr><tr><td>443</td><td>2</td></tr><tr><td>23</td><td>1</td></tr><tr><td>25</td><td>1</td></tr><tr><td>3306</td><td>1</td></tr><tr><td>3389</td><td>1</td></tr><tr><td>445</td><td>1</td></tr><tr><td>8080</td><td>1</td></tr><tr><td>1433</td><td>1</td></tr><tr><td>5432</td><td>1</td></tr><tr><td>27017</td><td>1</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>⏱️ Attack Timeline (15 events)</h2>
+    
+        <div class="timeline-event" style="border: 1px solid #f57c0033;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 08:00:01</span>
+            <span class="phase-badge" style="background:#7b1fa2">Reconnaissance</span>
+            <span class="mitre-id">TA0043</span>
+            <span class="badge" style="background:#f57c00">HIGH</span>
+          </div>
+          <div class="tl-body">
+            <strong>Port Scan</strong>
+            <span class="alert-tag">🚨 ALERT</span>
+            <br><span class="tl-ip">Source: 185.220.101.45</span>
+            <br><span class="tl-desc">Port scan detected: 12 distinct port(s) probed — [22, 23, 25, 80, 443, 445, 1433, 3306, 3389, 5432]</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #f57c0033;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 08:15:00</span>
+            <span class="phase-badge" style="background:#7b1fa2">Reconnaissance</span>
+            <span class="mitre-id">TA0043</span>
+            <span class="badge" style="background:#f57c00">HIGH</span>
+          </div>
+          <div class="tl-body">
+            <strong>Web Scanner Detected</strong>
+            <span class="alert-tag">🚨 ALERT</span>
+            <br><span class="tl-ip">Source: 10.0.0.55</span>
+            <br><span class="tl-desc">Automated scanner 'nikto' detected: 8 request(s)</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #f57c0033;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 08:15:01</span>
+            <span class="phase-badge" style="background:#f57c00">Discovery</span>
+            <span class="mitre-id">TA0007</span>
+            <span class="badge" style="background:#f57c00">HIGH</span>
+          </div>
+          <div class="tl-body">
+            <strong>Sensitive Path Probing</strong>
+            <span class="alert-tag">🚨 ALERT</span>
+            <br><span class="tl-ip">Source: 10.0.0.55</span>
+            <br><span class="tl-desc">2 attempt(s) to access sensitive paths (non-200 response)</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #d32f2f33;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 08:15:02</span>
+            <span class="phase-badge" style="background:#c62828">Collection</span>
+            <span class="mitre-id">TA0009</span>
+            <span class="badge" style="background:#d32f2f">CRITICAL</span>
+          </div>
+          <div class="tl-body">
+            <strong>Sensitive File Exposed</strong>
+            <span class="alert-tag">🚨 ALERT</span>
+            <br><span class="tl-ip">Source: 10.0.0.55</span>
+            <br><span class="tl-desc">4 sensitive file(s) successfully accessed (HTTP 200): ['/.git/config', '/.env', '/backup.sql']</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #30363d;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 08:15:02</span>
+            <span class="phase-badge" style="background:#c62828">Collection</span>
+            <span class="mitre-id">TA0009</span>
+            <span class="badge" style="background:#d32f2f">CRITICAL</span>
+          </div>
+          <div class="tl-body">
+            <strong>Sensitive File Accessed</strong>
+            
+            <br><span class="tl-ip">Source: 10.0.0.55</span>
+            <br><span class="tl-desc">HTTP 200 for sensitive path: /.git/config</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #30363d;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 08:15:02</span>
+            <span class="phase-badge" style="background:#c62828">Collection</span>
+            <span class="mitre-id">TA0009</span>
+            <span class="badge" style="background:#d32f2f">CRITICAL</span>
+          </div>
+          <div class="tl-body">
+            <strong>Sensitive File Accessed</strong>
+            
+            <br><span class="tl-ip">Source: 10.0.0.55</span>
+            <br><span class="tl-desc">HTTP 200 for sensitive path: /.env</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #30363d;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 08:15:03</span>
+            <span class="phase-badge" style="background:#c62828">Collection</span>
+            <span class="mitre-id">TA0009</span>
+            <span class="badge" style="background:#d32f2f">CRITICAL</span>
+          </div>
+          <div class="tl-body">
+            <strong>Sensitive File Accessed</strong>
+            
+            <br><span class="tl-ip">Source: 10.0.0.55</span>
+            <br><span class="tl-desc">HTTP 200 for sensitive path: /backup.sql</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #30363d;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 08:15:05</span>
+            <span class="phase-badge" style="background:#c62828">Collection</span>
+            <span class="mitre-id">TA0009</span>
+            <span class="badge" style="background:#d32f2f">CRITICAL</span>
+          </div>
+          <div class="tl-body">
+            <strong>Sensitive File Accessed</strong>
+            
+            <br><span class="tl-ip">Source: 10.0.0.55</span>
+            <br><span class="tl-desc">HTTP 200 for sensitive path: /phpinfo.php</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #f57c0033;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 08:30:00</span>
+            <span class="phase-badge" style="background:#d32f2f">Initial Access</span>
+            <span class="mitre-id">TA0001</span>
+            <span class="badge" style="background:#f57c00">HIGH</span>
+          </div>
+          <div class="tl-body">
+            <strong>SSH Brute Force</strong>
+            <span class="alert-tag">🚨 ALERT</span>
+            <br><span class="tl-ip">Source: 185.220.101.45</span>
+            <br><span class="tl-desc">12 failed SSH login(s) targeting 2 username(s): admin, root</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #30363d;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 08:35:00</span>
+            <span class="phase-badge" style="background:#d32f2f">Initial Access</span>
+            <span class="mitre-id">TA0001</span>
+            <span class="badge" style="background:#fbc02d">MEDIUM</span>
+          </div>
+          <div class="tl-body">
+            <strong>Successful SSH Login</strong>
+            
+            <br><span class="tl-ip">Source: 192.168.1.50</span>
+            <br><span class="tl-desc">SSH login accepted for user 'deploy' from 192.168.1.50</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #d32f2f33;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 08:35:01</span>
+            <span class="phase-badge" style="background:#880e4f">Privilege Escalation</span>
+            <span class="mitre-id">TA0004</span>
+            <span class="badge" style="background:#d32f2f">CRITICAL</span>
+          </div>
+          <div class="tl-body">
+            <strong>Privilege Escalation</strong>
+            <span class="alert-tag">🚨 ALERT</span>
+            <br><span class="tl-ip">Source: </span>
+            <br><span class="tl-desc">4 privilege escalation indicator(s) detected</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #f57c0033;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 09:00:01</span>
+            <span class="phase-badge" style="background:#7b1fa2">Reconnaissance</span>
+            <span class="mitre-id">TA0043</span>
+            <span class="badge" style="background:#f57c00">HIGH</span>
+          </div>
+          <div class="tl-body">
+            <strong>Web Scanner Detected</strong>
+            <span class="alert-tag">🚨 ALERT</span>
+            <br><span class="tl-ip">Source: 185.220.101.45</span>
+            <br><span class="tl-desc">Automated scanner 'sqlmap' detected: 5 request(s)</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #d32f2f33;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 09:00:03</span>
+            <span class="phase-badge" style="background:#d32f2f">Initial Access</span>
+            <span class="mitre-id">TA0001</span>
+            <span class="badge" style="background:#d32f2f">CRITICAL</span>
+          </div>
+          <div class="tl-body">
+            <strong>SQL Injection Attempt</strong>
+            <span class="alert-tag">🚨 ALERT</span>
+            <br><span class="tl-ip">Source: 185.220.101.45</span>
+            <br><span class="tl-desc">3 SQLi attempt(s) detected. 3 returned HTTP 200 (possible success!)</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #f57c0033;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 09:30:00</span>
+            <span class="phase-badge" style="background:#d32f2f">Initial Access</span>
+            <span class="mitre-id">TA0001</span>
+            <span class="badge" style="background:#f57c00">HIGH</span>
+          </div>
+          <div class="tl-body">
+            <strong>XSS Attempt</strong>
+            <span class="alert-tag">🚨 ALERT</span>
+            <br><span class="tl-ip">Source: 203.0.113.99</span>
+            <br><span class="tl-desc">2 XSS attempt(s). 2 returned HTTP 200.</span>
+          </div>
+        </div>
+        <div class="timeline-event" style="border: 1px solid #30363d;">
+          <div class="tl-header">
+            <span class="tl-time">2024-06-15 10:20:00</span>
+            <span class="phase-badge" style="background:#d32f2f">Initial Access</span>
+            <span class="mitre-id">TA0001</span>
+            <span class="badge" style="background:#fbc02d">MEDIUM</span>
+          </div>
+          <div class="tl-body">
+            <strong>Successful SSH Login</strong>
+            
+            <br><span class="tl-ip">Source: 10.0.0.1</span>
+            <br><span class="tl-desc">SSH login accepted for user 'root' from 10.0.0.1</span>
+          </div>
+        </div>
+  </div>
+
+  <div class="section">
+    <h2>🚨 Alert Details (9 alerts)</h2>
+    
+        <div class="alert-card" style="border-left: 4px solid #d32f2f">
+          <div class="alert-header">
+            <span class="badge" style="background:#d32f2f">CRITICAL</span>
+            <span class="alert-title">SQL Injection Attempt</span>
+            <span class="alert-num">#1</span>
+          </div>
+          <table class="detail-table">
+            <tr><td class="lbl">Source IP</td><td><code>185.220.101.45</code></td></tr>
+            <tr><td class="lbl">Description</td><td>3 SQLi attempt(s) detected. 3 returned HTTP 200 (possible success!)</td></tr>
+            <tr><td class="lbl">First Seen</td><td>2024-06-15 09:00:03</td></tr>
+            <tr><td class="lbl">Last Seen</td><td>2024-06-15 09:00:05</td></tr>
+            <tr><td class="lbl">Event Count</td><td>3</td></tr>
+            <tr><td class="lbl">Evidence</td>
+              <td><div class="evidence-box"><div class="evidence-line"><code>185.220.101.45 - - [15/Jun/2024:09:00:03 +0500] "GET /login.php?id=1+UNION+SELECT+NULL-- HTTP/1.1" 200 5678 "-" "sqlmap/</code></div><div class="evidence-line"><code>185.220.101.45 - - [15/Jun/2024:09:00:04 +0500] "GET /login.php?id=1'+AND+SLEEP(5)-- HTTP/1.1" 200 5678 "-" "sqlmap/1.7"</code></div><div class="evidence-line"><code>185.220.101.45 - - [15/Jun/2024:09:00:05 +0500] "GET /products.php?cat=1'+OR+1=1-- HTTP/1.1" 200 8901 "-" "sqlmap/1.7"</code></div></div></td>
+            </tr>
+            <tr><td class="lbl">Recommendation</td>
+              <td class="rec">1. URGENT: Check if any 200-response SQLi payloads extracted data. 2. Review database logs for unexpected queries. 3. Patch vulnerable parameters with parameterized queries. 4. Deploy WAF with SQLi ruleset. 5. Run DAST scan on the application.</td>
+            </tr>
+          </table>
+        </div>
+        <div class="alert-card" style="border-left: 4px solid #d32f2f">
+          <div class="alert-header">
+            <span class="badge" style="background:#d32f2f">CRITICAL</span>
+            <span class="alert-title">Sensitive File Exposed</span>
+            <span class="alert-num">#2</span>
+          </div>
+          <table class="detail-table">
+            <tr><td class="lbl">Source IP</td><td><code>10.0.0.55</code></td></tr>
+            <tr><td class="lbl">Description</td><td>4 sensitive file(s) successfully accessed (HTTP 200): ['/.git/config', '/.env', '/backup.sql']</td></tr>
+            <tr><td class="lbl">First Seen</td><td>2024-06-15 08:15:02</td></tr>
+            <tr><td class="lbl">Last Seen</td><td>2024-06-15 08:15:05</td></tr>
+            <tr><td class="lbl">Event Count</td><td>4</td></tr>
+            <tr><td class="lbl">Evidence</td>
+              <td><div class="evidence-box"><div class="evidence-line"><code>10.0.0.55 - - [15/Jun/2024:08:15:02 +0500] "GET /.git/config HTTP/1.1" 200 89 "-" "Nikto/2.1.6"</code></div><div class="evidence-line"><code>10.0.0.55 - - [15/Jun/2024:08:15:02 +0500] "GET /.env HTTP/1.1" 200 156 "-" "Nikto/2.1.6"</code></div><div class="evidence-line"><code>10.0.0.55 - - [15/Jun/2024:08:15:03 +0500] "GET /backup.sql HTTP/1.1" 200 45678 "-" "Nikto/2.1.6"</code></div><div class="evidence-line"><code>10.0.0.55 - - [15/Jun/2024:08:15:05 +0500] "GET /phpinfo.php HTTP/1.1" 200 32456 "-" "Nikto/2.1.6"</code></div></div></td>
+            </tr>
+            <tr><td class="lbl">Recommendation</td>
+              <td class="rec">IMMEDIATE ACTION REQUIRED: 1. Take affected files offline NOW. 2. Rotate any credentials/keys that may have been exposed. 3. Check .git history for committed secrets. 4. Add deny rules in .htaccess or Nginx for these paths. 5. Run 'git secret' scan on repository.</td>
+            </tr>
+          </table>
+        </div>
+        <div class="alert-card" style="border-left: 4px solid #d32f2f">
+          <div class="alert-header">
+            <span class="badge" style="background:#d32f2f">CRITICAL</span>
+            <span class="alert-title">Privilege Escalation</span>
+            <span class="alert-num">#3</span>
+          </div>
+          <table class="detail-table">
+            <tr><td class="lbl">Source IP</td><td><code></code></td></tr>
+            <tr><td class="lbl">Description</td><td>4 privilege escalation indicator(s) detected</td></tr>
+            <tr><td class="lbl">First Seen</td><td>2024-06-15 08:35:01</td></tr>
+            <tr><td class="lbl">Last Seen</td><td>2024-06-15 10:20:01</td></tr>
+            <tr><td class="lbl">Event Count</td><td>4</td></tr>
+            <tr><td class="lbl">Evidence</td>
+              <td><div class="evidence-box"><div class="evidence-line"><code>Jun 15 08:35:01 webserver sshd[1235]: pam_unix(sshd:session): session opened for user deploy by (uid=0)</code></div><div class="evidence-line"><code>Jun 15 10:15:00 webserver sudo[1400]: deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash</code></div><div class="evidence-line"><code>Jun 15 10:15:01 webserver sudo[1401]: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/d</code></div><div class="evidence-line"><code>Jun 15 10:20:01 webserver sshd[1501]: pam_unix(sshd:session): session opened for user root by (uid=0)</code></div></div></td>
+            </tr>
+            <tr><td class="lbl">Recommendation</td>
+              <td class="rec">CRITICAL: Possible system compromise. 1. Verify if root access was authorized. 2. Check /root/.bash_history for attacker commands. 3. Audit all files modified after first_seen timestamp. 4. Check for new cron jobs, users, SSH keys added. 5. Consider isolating the host for forensic investigation.</td>
+            </tr>
+          </table>
+        </div>
+        <div class="alert-card" style="border-left: 4px solid #f57c00">
+          <div class="alert-header">
+            <span class="badge" style="background:#f57c00">HIGH</span>
+            <span class="alert-title">SSH Brute Force</span>
+            <span class="alert-num">#4</span>
+          </div>
+          <table class="detail-table">
+            <tr><td class="lbl">Source IP</td><td><code>185.220.101.45</code></td></tr>
+            <tr><td class="lbl">Description</td><td>12 failed SSH login(s) targeting 2 username(s): admin, root</td></tr>
+            <tr><td class="lbl">First Seen</td><td>2024-06-15 08:30:00</td></tr>
+            <tr><td class="lbl">Last Seen</td><td>2024-06-15 08:30:11</td></tr>
+            <tr><td class="lbl">Event Count</td><td>5</td></tr>
+            <tr><td class="lbl">Evidence</td>
+              <td><div class="evidence-box"><div class="evidence-line"><code>Jun 15 08:30:00 webserver sshd[1234]: Failed password for root from 185.220.101.45 port 54321 ssh2</code></div><div class="evidence-line"><code>Jun 15 08:30:01 webserver sshd[1234]: Failed password for root from 185.220.101.45 port 54322 ssh2</code></div><div class="evidence-line"><code>Jun 15 08:30:02 webserver sshd[1234]: Failed password for root from 185.220.101.45 port 54323 ssh2</code></div><div class="evidence-line"><code>Jun 15 08:30:03 webserver sshd[1234]: Failed password for admin from 185.220.101.45 port 54324 ssh2</code></div><div class="evidence-line"><code>Jun 15 08:30:04 webserver sshd[1234]: Failed password for admin from 185.220.101.45 port 54325 ssh2</code></div></div></td>
+            </tr>
+            <tr><td class="lbl">Recommendation</td>
+              <td class="rec">1. Block IP at firewall immediately. 2. Enable fail2ban or similar rate limiting. 3. Disable SSH password auth — use key-based auth only. 4. Move SSH to non-standard port. 5. Restrict SSH access by source IP.</td>
+            </tr>
+          </table>
+        </div>
+        <div class="alert-card" style="border-left: 4px solid #f57c00">
+          <div class="alert-header">
+            <span class="badge" style="background:#f57c00">HIGH</span>
+            <span class="alert-title">Port Scan</span>
+            <span class="alert-num">#5</span>
+          </div>
+          <table class="detail-table">
+            <tr><td class="lbl">Source IP</td><td><code>185.220.101.45</code></td></tr>
+            <tr><td class="lbl">Description</td><td>Port scan detected: 12 distinct port(s) probed — [22, 23, 25, 80, 443, 445, 1433, 3306, 3389, 5432]</td></tr>
+            <tr><td class="lbl">First Seen</td><td>2024-06-15 08:00:01</td></tr>
+            <tr><td class="lbl">Last Seen</td><td>2024-06-15 08:00:12</td></tr>
+            <tr><td class="lbl">Event Count</td><td>12</td></tr>
+            <tr><td class="lbl">Evidence</td>
+              <td><div class="evidence-box"><div class="evidence-line"><code>Jun 15 08:00:01 webserver kernel: [UFW BLOCK] IN=eth0 OUT= SRC=185.220.101.45 DST=10.0.0.10 PROTO=TCP SPT=12345 DPT=22</code></div><div class="evidence-line"><code>Jun 15 08:00:02 webserver kernel: [UFW BLOCK] IN=eth0 OUT= SRC=185.220.101.45 DST=10.0.0.10 PROTO=TCP SPT=12346 DPT=23</code></div><div class="evidence-line"><code>Jun 15 08:00:03 webserver kernel: [UFW BLOCK] IN=eth0 OUT= SRC=185.220.101.45 DST=10.0.0.10 PROTO=TCP SPT=12347 DPT=25</code></div><div class="evidence-line"><code>Jun 15 08:00:04 webserver kernel: [UFW BLOCK] IN=eth0 OUT= SRC=185.220.101.45 DST=10.0.0.10 PROTO=TCP SPT=12348 DPT=80</code></div><div class="evidence-line"><code>Jun 15 08:00:05 webserver kernel: [UFW BLOCK] IN=eth0 OUT= SRC=185.220.101.45 DST=10.0.0.10 PROTO=TCP SPT=12349 DPT=443</code></div></div></td>
+            </tr>
+            <tr><td class="lbl">Recommendation</td>
+              <td class="rec">1. Block source IP at perimeter firewall. 2. Enable IDS/IPS (Snort, Suricata) to auto-block scanners. 3. Review which ports are actually open and reduce attack surface. 4. Enable geo-blocking if traffic from this region is unexpected.</td>
+            </tr>
+          </table>
+        </div>
+        <div class="alert-card" style="border-left: 4px solid #f57c00">
+          <div class="alert-header">
+            <span class="badge" style="background:#f57c00">HIGH</span>
+            <span class="alert-title">Web Scanner Detected</span>
+            <span class="alert-num">#6</span>
+          </div>
+          <table class="detail-table">
+            <tr><td class="lbl">Source IP</td><td><code>10.0.0.55</code></td></tr>
+            <tr><td class="lbl">Description</td><td>Automated scanner 'nikto' detected: 8 request(s)</td></tr>
+            <tr><td class="lbl">First Seen</td><td>2024-06-15 08:15:00</td></tr>
+            <tr><td class="lbl">Last Seen</td><td>2024-06-15 08:15:05</td></tr>
+            <tr><td class="lbl">Event Count</td><td>8</td></tr>
+            <tr><td class="lbl">Evidence</td>
+              <td><div class="evidence-box"><div class="evidence-line"><code>10.0.0.55 - - [15/Jun/2024:08:15:00 +0500] "GET /robots.txt HTTP/1.1" 200 45 "-" "Nikto/2.1.6"</code></div><div class="evidence-line"><code>10.0.0.55 - - [15/Jun/2024:08:15:01 +0500] "GET /admin/ HTTP/1.1" 403 512 "-" "Nikto/2.1.6"</code></div><div class="evidence-line"><code>10.0.0.55 - - [15/Jun/2024:08:15:01 +0500] "GET /phpmyadmin/ HTTP/1.1" 404 256 "-" "Nikto/2.1.6"</code></div><div class="evidence-line"><code>10.0.0.55 - - [15/Jun/2024:08:15:02 +0500] "GET /.git/config HTTP/1.1" 200 89 "-" "Nikto/2.1.6"</code></div><div class="evidence-line"><code>10.0.0.55 - - [15/Jun/2024:08:15:02 +0500] "GET /.env HTTP/1.1" 200 156 "-" "Nikto/2.1.6"</code></div></div></td>
+            </tr>
+            <tr><td class="lbl">Recommendation</td>
+              <td class="rec">1. Block IP immediately — active reconnaissance underway. 2. Review what paths were accessed — check for sensitive file exposure. 3. Tool identified: nikto — check for tool-specific attack vectors. 4. Enable WAF (ModSecurity, AWS WAF) to block scanner signatures.</td>
+            </tr>
+          </table>
+        </div>
+        <div class="alert-card" style="border-left: 4px solid #f57c00">
+          <div class="alert-header">
+            <span class="badge" style="background:#f57c00">HIGH</span>
+            <span class="alert-title">Web Scanner Detected</span>
+            <span class="alert-num">#7</span>
+          </div>
+          <table class="detail-table">
+            <tr><td class="lbl">Source IP</td><td><code>185.220.101.45</code></td></tr>
+            <tr><td class="lbl">Description</td><td>Automated scanner 'sqlmap' detected: 5 request(s)</td></tr>
+            <tr><td class="lbl">First Seen</td><td>2024-06-15 09:00:01</td></tr>
+            <tr><td class="lbl">Last Seen</td><td>2024-06-15 09:00:05</td></tr>
+            <tr><td class="lbl">Event Count</td><td>5</td></tr>
+            <tr><td class="lbl">Evidence</td>
+              <td><div class="evidence-box"><div class="evidence-line"><code>185.220.101.45 - - [15/Jun/2024:09:00:01 +0500] "GET /login.php?id=1' HTTP/1.1" 500 234 "-" "sqlmap/1.7"</code></div><div class="evidence-line"><code>185.220.101.45 - - [15/Jun/2024:09:00:02 +0500] "GET /login.php?id=1'+OR+'1'='1 HTTP/1.1" 200 5678 "-" "sqlmap/1.7"</code></div><div class="evidence-line"><code>185.220.101.45 - - [15/Jun/2024:09:00:03 +0500] "GET /login.php?id=1+UNION+SELECT+NULL-- HTTP/1.1" 200 5678 "-" "sqlmap/</code></div><div class="evidence-line"><code>185.220.101.45 - - [15/Jun/2024:09:00:04 +0500] "GET /login.php?id=1'+AND+SLEEP(5)-- HTTP/1.1" 200 5678 "-" "sqlmap/1.7"</code></div><div class="evidence-line"><code>185.220.101.45 - - [15/Jun/2024:09:00:05 +0500] "GET /products.php?cat=1'+OR+1=1-- HTTP/1.1" 200 8901 "-" "sqlmap/1.7"</code></div></div></td>
+            </tr>
+            <tr><td class="lbl">Recommendation</td>
+              <td class="rec">1. Block IP immediately — active reconnaissance underway. 2. Review what paths were accessed — check for sensitive file exposure. 3. Tool identified: sqlmap — check for tool-specific attack vectors. 4. Enable WAF (ModSecurity, AWS WAF) to block scanner signatures.</td>
+            </tr>
+          </table>
+        </div>
+        <div class="alert-card" style="border-left: 4px solid #f57c00">
+          <div class="alert-header">
+            <span class="badge" style="background:#f57c00">HIGH</span>
+            <span class="alert-title">XSS Attempt</span>
+            <span class="alert-num">#8</span>
+          </div>
+          <table class="detail-table">
+            <tr><td class="lbl">Source IP</td><td><code>203.0.113.99</code></td></tr>
+            <tr><td class="lbl">Description</td><td>2 XSS attempt(s). 2 returned HTTP 200.</td></tr>
+            <tr><td class="lbl">First Seen</td><td>2024-06-15 09:30:00</td></tr>
+            <tr><td class="lbl">Last Seen</td><td>2024-06-15 09:30:01</td></tr>
+            <tr><td class="lbl">Event Count</td><td>2</td></tr>
+            <tr><td class="lbl">Evidence</td>
+              <td><div class="evidence-box"><div class="evidence-line"><code>203.0.113.99 - - [15/Jun/2024:09:30:00 +0500] "GET /search.php?q=<script>alert(1)</script> HTTP/1.1" 200 1234 "-" "Mozil</code></div><div class="evidence-line"><code>203.0.113.99 - - [15/Jun/2024:09:30:01 +0500] "GET /search.php?q=<img+src=x+onerror=alert(1)> HTTP/1.1" 200 1234 "-" "Mo</code></div></div></td>
+            </tr>
+            <tr><td class="lbl">Recommendation</td>
+              <td class="rec">1. Check if XSS payload is reflected in responses (manual verification needed). 2. Implement HTML output encoding for all user input. 3. Add Content-Security-Policy header. 4. Review affected pages for stored XSS risk.</td>
+            </tr>
+          </table>
+        </div>
+        <div class="alert-card" style="border-left: 4px solid #f57c00">
+          <div class="alert-header">
+            <span class="badge" style="background:#f57c00">HIGH</span>
+            <span class="alert-title">Sensitive Path Probing</span>
+            <span class="alert-num">#9</span>
+          </div>
+          <table class="detail-table">
+            <tr><td class="lbl">Source IP</td><td><code>10.0.0.55</code></td></tr>
+            <tr><td class="lbl">Description</td><td>2 attempt(s) to access sensitive paths (non-200 response)</td></tr>
+            <tr><td class="lbl">First Seen</td><td>2024-06-15 08:15:01</td></tr>
+            <tr><td class="lbl">Last Seen</td><td>2024-06-15 08:15:04</td></tr>
+            <tr><td class="lbl">Event Count</td><td>2</td></tr>
+            <tr><td class="lbl">Evidence</td>
+              <td><div class="evidence-box"><div class="evidence-line"><code>10.0.0.55 - - [15/Jun/2024:08:15:01 +0500] "GET /phpmyadmin/ HTTP/1.1" 404 256 "-" "Nikto/2.1.6"</code></div><div class="evidence-line"><code>10.0.0.55 - - [15/Jun/2024:08:15:04 +0500] "GET /wp-admin/ HTTP/1.1" 404 256 "-" "Nikto/2.1.6"</code></div></div></td>
+            </tr>
+            <tr><td class="lbl">Recommendation</td>
+              <td class="rec">1. Confirm these paths don't exist or are properly denied. 2. Block the source IP — active enumeration underway. 3. Review web server configuration for other exposed paths.</td>
+            </tr>
+          </table>
+        </div>
+  </div>
+
+  <div class="footer">
+    Generated by IR-Sim | Incident Response Simulation Tool<br>
+    Ahmed Raza — BS Digital Forensics &amp; Cyber Security, Hamdard University
+  </div>
+</div>
+</body>
+</html>

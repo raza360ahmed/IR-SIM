@@ -1,0 +1,27 @@
+# /var/log/auth.log — SSH authentication log (simulated)
+# Real location on Ubuntu/Debian: /var/log/auth.log
+# Real location on CentOS/RHEL:   /var/log/secure
+
+Jun 15 07:00:01 webserver sshd[1001]: Server listening on 0.0.0.0 port 22
+Jun 15 08:30:00 webserver sshd[1234]: Failed password for root from 185.220.101.45 port 54321 ssh2
+Jun 15 08:30:01 webserver sshd[1234]: Failed password for root from 185.220.101.45 port 54322 ssh2
+Jun 15 08:30:02 webserver sshd[1234]: Failed password for root from 185.220.101.45 port 54323 ssh2
+Jun 15 08:30:03 webserver sshd[1234]: Failed password for admin from 185.220.101.45 port 54324 ssh2
+Jun 15 08:30:04 webserver sshd[1234]: Failed password for admin from 185.220.101.45 port 54325 ssh2
+Jun 15 08:30:05 webserver sshd[1234]: Failed password for user from 185.220.101.45 port 54326 ssh2
+Jun 15 08:30:06 webserver sshd[1234]: Failed password for ubuntu from 185.220.101.45 port 54327 ssh2
+Jun 15 08:30:07 webserver sshd[1234]: Failed password for pi from 185.220.101.45 port 54328 ssh2
+Jun 15 08:30:08 webserver sshd[1234]: Failed password for test from 185.220.101.45 port 54329 ssh2
+Jun 15 08:30:09 webserver sshd[1234]: Failed password for oracle from 185.220.101.45 port 54330 ssh2
+Jun 15 08:30:10 webserver sshd[1234]: Failed password for root from 185.220.101.45 port 54331 ssh2
+Jun 15 08:30:11 webserver sshd[1234]: message repeated 5 times: Failed password for root from 185.220.101.45
+Jun 15 08:35:00 webserver sshd[1234]: Accepted password for deploy from 192.168.1.50 port 22222 ssh2
+Jun 15 08:35:01 webserver sshd[1235]: pam_unix(sshd:session): session opened for user deploy by (uid=0)
+Jun 15 09:45:00 webserver sshd[1300]: Failed password for root from 91.108.4.1 port 11111 ssh2
+Jun 15 09:45:01 webserver sshd[1300]: Failed password for root from 91.108.4.1 port 11112 ssh2
+Jun 15 09:45:02 webserver sshd[1300]: Failed password for root from 91.108.4.1 port 11113 ssh2
+Jun 15 10:15:00 webserver sudo[1400]: deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash
+Jun 15 10:15:01 webserver sudo[1401]: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1001 euid=0 tty=/dev/pts/0 ruser=deploy rhost=  user=deploy
+Jun 15 10:20:00 webserver sshd[1500]: Accepted publickey for root from 10.0.0.1 port 55555 ssh2
+Jun 15 10:20:01 webserver sshd[1501]: pam_unix(sshd:session): session opened for user root by (uid=0)
+Jun 15 11:00:00 webserver sshd[1600]: Disconnected from user deploy 192.168.1.50 port 22222
